@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>GSAP Animation Engine</title>
+
+    <!-- FAVICON  -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%230ae448'>⚡</text></svg>" />
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%230ae448'>⚡</text></svg>" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- PROGRESS BAR -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="loader-text" id="loaderText">ENGINE.</div>
+        <div class="loader-bar-track">
+            <div class="loader-bar" id="loaderBar"></div>
+        </div>
+        <div class="loader-counter" id="loaderCounter">0%</div>
+    </div>
+
+    <!-- HERO  -->
+    <section class="hero"
+        style="height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;">
+        <div class="container" style="position:relative;z-index:2;">
+            <span class="section-badge">GSAP 3.12 • 140+ Effects</span>
+            <h1 class="hero-title">
+                <span class="split-parent"><span class="hero-line">Ultimate</span></span><br />
+                <span class="split-parent"><span class="hero-line" style="color:var(--purple)">Motion &
+                        Scale</span></span><br />
+                <span class="split-parent"><span class="hero-line">Playground.</span></span>
+            </h1>
+            <p class="hero-sub" style="font-size:1.15rem;max-width:580px;margin-top:2rem;color:var(--text-dim);">
+                Over 140 motion, scale, and text effects — diagonals, bounces, shakes, 3D, paths, and more. Live GSAP
+                code.
+            </p>
+            <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+                <button class="btn"
+                    onclick="document.querySelector('section:nth-of-type(2)').scrollIntoView({behavior:'smooth'})">Explore
+                    Effects ↓</button>
+                <button class="btn"
+                    onclick="document.querySelector('.h-scroll-section').scrollIntoView({behavior:'smooth'})">Horizontal
+                    Scroll →</button>
+            </div>
+        </div>
+        <div class="parallax-bg"
+            style="position:absolute;top:20%;right:8%;width:450px;height:450px;background:radial-gradient(circle,rgba(152, 10, 228, 0.225)0%,transparent 70%);border-radius:50%;z-index:0;pointer-events:none;">
+        </div>
+    </section>
+
+    <!-- SECTION 1: MOTION & SCALE  -->
+    <section>
+        <div class="container">
+            <span class="section-badge">Playground</span>
+            <h2>1. Motion &amp; Scale Effects</h2>
+            <div class="playground" id="playgroundMain">
+                <div class="controls" id="controlsPanel">
+                    <div class="control-group">
+                        <h4>Basic Motion</h4>
+                        <div class="btn-grid" id="basicMoveBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Advanced Motion</h4>
+                        <div class="btn-grid" id="advancedMoveBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Scale Basic</h4>
+                        <div class="btn-grid" id="scaleBasicBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Entrance &amp; Hover Scale</h4>
+                        <div class="btn-grid" id="scaleEntranceBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Dynamic &amp; 3D Scale</h4>
+                        <div class="btn-grid" id="scaleDynamicBtns"></div>
+                    </div>
+                    <button class="btn btn-reset" onclick="runBasic('Reset')">↺ Reset</button>
+                </div>
+                <div class="preview-area">
+                    <div class="stage">
+                        <div class="target-box" id="basicTarget">GSAP</div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-label">GSAP Source</div>
+                        <pre><code id="basicCode"><span class="comment">// Click any effect above</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TEXT EFFECTS  -->
+    <section>
+        <div class="container">
+            <span class="section-badge">Typography</span>
+            <h2>2. Text &amp; Typography Effects</h2>
+            <div class="playground">
+                <div class="controls" style="max-height:480px;">
+                    <div class="control-group">
+                        <h4>Reveal &amp; Fade</h4>
+                        <div class="btn-grid" id="textRevealBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Typing &amp; Stagger</h4>
+                        <div class="btn-grid" id="textTypingBtns"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Motion, Scale, Rotate</h4>
+                        <div class="btn-grid" id="textPremiumBtns"></div>
+                    </div>
+                    <button class="btn btn-reset" onclick="resetText()">↺ Reset Text</button>
+                </div>
+                <div class="preview-area">
+                    <div class="stage">
+                        <div class="target-text" id="textTarget">Animate Me</div>
+                    </div>
+                    <div class="code-panel">
+                        <div class="code-label">GSAP Source</div>
+                        <pre><code id="textCode"><span class="comment">// Click a text effect</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ADVANCED UI  -->
+    <section>
+        <div class="container">
+            <span class="section-badge">Components</span>
+            <h2>3. Advanced UI Components</h2>
+            <button id="playAllAdvanced" class="btn play-btn">▶ Play All Demos</button>
+            <div class="bento">
+                <div class="card">
+                    <h3>Magnetic Button</h3><span class="card-badge">Hover</span>
+                    <div class="demo">
+                        <div class="magnetic" id="magBtn">Hover &amp; Pull</div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to(btn, { x: mouseX, y: mouseY, duration: 0.3 });">View Code</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>3D Tilt Card</h3><span class="card-badge">Perspective</span>
+                    <div class="demo">
+                        <div class="tilt-card" id="tiltWrapper">
+                            <div class="tilt-content">Tilt Me</div>
+                        </div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to(card, { rotateX: calcY, rotateY: calcX, transformPerspective: 1000 });">View
+                            Code</button></div>
+                </div>
+                <div class="card">
+                    <h3>3D Flip Card</h3><span class="card-badge">Click</span>
+                    <div class="demo">
+                        <div class="flip-card-outer" id="flipCardOuter">
+                            <div class="flip-card-inner" id="flipCardInner">
+                                <div class="flip-face flip-front">FRONT</div>
+                                <div class="flip-face flip-back">GSAP!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to('#flipCardInner', { rotateY: isFlipped ? 180 : 0, duration: 0.8 });">View
+                            Code</button></div>
+                </div>
+                <div class="card">
+                    <h3>Scroll Counter</h3><span class="card-badge">ScrollTrigger</span>
+                    <div class="demo">
+                        <div id="counterTarget" style="font-size:3.5rem;font-weight:900;color:var(--primary);">0</div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to(obj, { val: 10000, duration: 2, onUpdate: () => el.innerText = Math.floor(obj.val) });">View
+                            Code</button></div>
+                </div>
+                <div class="card">
+                    <h3>Image Zoom Reveal</h3><span class="card-badge">Scrub</span>
+                    <div class="demo">
+                        <div class="img-reveal-container" id="imgContainer"><img
+                                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop"
+                                id="imgZoom" alt="zoom" /></div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to('#imgZoom', { scale: 1, scrollTrigger: { trigger: '#imgContainer', scrub: true } });">View
+                            Code</button></div>
+                </div>
+                <div class="card">
+                    <h3>SVG Logo Draw</h3><span class="card-badge">Stroke</span>
+                    <div class="demo"><svg width="100" height="100" viewBox="0 0 100 100">
+                            <path id="svgDrawPath" d="M10,90 L50,10 L90,90 Z" fill="none" stroke="var(--purple)"
+                                stroke-width="4" stroke-dasharray="250" stroke-dashoffset="250" />
+                        </svg></div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.to('#svgDrawPath', { strokeDashoffset: 0, duration: 3, ease: 'power2.inOut' });">View
+                            Code</button></div>
+                </div>
+                <div class="card" style="grid-column:1/-1;">
+                    <h3>Scroll Stagger Cards</h3><span class="card-badge">Stagger</span>
+                    <div class="demo" style="gap:0.8rem;display:flex;flex-wrap:wrap;" id="staggerTrigger">
+                        <div class="stagger-item">01</div>
+                        <div class="stagger-item">02</div>
+                        <div class="stagger-item">03</div>
+                        <div class="stagger-item">04</div>
+                    </div>
+                    <div class="card-footer"><button class="btn show-code-btn"
+                            data-snippet="gsap.from('.stagger-item', { y: 60, opacity: 0, stagger: 0.15 });">View
+                            Code</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE  -->
+    <section style="padding:2rem 0;overflow:hidden;">
+        <div class="marquee">
+            <div class="marquee-inner" id="marqueeText">GSAP ANIMATION ENGINE • 140+ EFFECTS • MOTION • SCALE • TEXT •
+                FLIP • MAGNETIC • TILT • 3D • STAGGER •</div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL (hidden on mobile via CSS)  -->
+    <section class="h-scroll-section">
+        <div class="h-scroll-wrap" id="hScrollWrap">
+            <div class="h-panel" style="background:#0a0a0a;">
+                <h2>← <span class="highlight">Horizontal</span> Scroll →</h2>
+                <p>Drag or scroll horizontally to explore each panel. Powered by GSAP &amp; ScrollTrigger.</p>
+                <span style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">Panel 1 / 5</span>
+            </div>
+            <div class="h-panel">
+                <h2>Motion <span class="highlight">&#8226;</span> Scale</h2>
+                <p>Every effect you saw in the playground uses pure GSAP — no premium plugins.</p>
+                <span style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">Panel 2 / 5</span>
+            </div>
+            <div class="h-panel" style="background:#0a0a0a;">
+                <h2>Text <span class="highlight">&#8226;</span> Typography</h2>
+                <p>Reveals, typewriter, stagger, and premium text effects with live code previews.</p>
+                <span style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">Panel 3 / 5</span>
+            </div>
+            <div class="h-panel">
+                <h2>3D <span class="highlight">&#8226;</span> Perspective</h2>
+                <p>Tilt, flip, depth scale, and perspective transforms — all interactive.</p>
+                <span style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">Panel 4 / 5</span>
+            </div>
+            <div class="h-panel" style="background:#0a0a0a;">
+                <h2><span class="highlight">Effects</span></h2>
+                <p>Explore diagonals, bounces, shakes, paths, spirals, and infinite loops.</p>
+                <span style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">Panel 5 / 5</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER  -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size:0.95rem;color:var(--text-dim);">
+                Developed with <span class="heart">♥</span> by
+                <a href="https://hariprasanths.netlify.app/" target="_blank" rel="noopener">Hariprasanth</a>
+                &nbsp;•&nbsp; GSAP 3.12
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS  -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="js/script.js"></script>
+
+
+
+</body>
+
+</html>
